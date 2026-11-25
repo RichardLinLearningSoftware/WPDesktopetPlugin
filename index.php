@@ -3,9 +3,14 @@
 * Plugin name: Pet on your desktop
 * Description: A thing on your desktop
 * Author: Me yay
-* Version: 1.0.3
+* Version: 1.0.4
 */
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/*
 $response = wp_remote_get(
     'https://pxokxpvauwrlusxjzwmc.supabase.co/rest/v1/music?select=*',
     array(
@@ -17,16 +22,21 @@ $response = wp_remote_get(
 
 $body = wp_remote_retrieve_body($response);
 $data = json_decode($body);
-
-if (!defined('ABSPATH')) {
-    exit;
-}
+*/
 
 add_action('wp_footer', 'plugin_content');
 
 function plugin_content() {
     ?>
         <div class="viewport"></div>
+
+        <audio src="https://pxokxpvauwrlusxjzwmc.supabase.co/storage/v1/object/public/Musics/level.mp3" id="myAudio"></audio>
+        <div class="music-player">
+            <button id="prevSong" type="button">Previous</button>
+            <button id="playSound" type="button">Play Audio</button>
+            <button id="pauseSound" type="button">Pause Audio</button>
+            <button id="nextSong" type="button">Next</button>
+        </div>
     <?php
 }
 
