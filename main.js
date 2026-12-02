@@ -33,26 +33,26 @@ function animate() {
 }
 animate();
 
-const response = await fetch(
-  "https://pxokxpvauwrlusxjzwmc.supabase.co/rest/v1/music?select=*",
-  {
-    headers: {
-      apikey: "sb_publishable_rN8JnrzyR1qxnFqwCsFmRg_v9O_h1Aa"
-    }
-  }
-);
-const data = await response.json();
+const data = window.musicData;
 
 let currentCycle = 0;
-let myAudio = document.getElementById("myAudio"); 
+let songPaused = true;
+const myAudio = document.getElementById("myAudio"); 
+const soundButton = document.getElementById("soundButton")
 myAudio.src = data[currentCycle].SoundSource;
 
+myAudio.onended = function() {FinishedSong()};
 
-document.getElementById("playSound").addEventListener('click', () =>{
-  myAudio.play(); 
-});
-document.getElementById("pauseSound").addEventListener('click', () =>{
-  myAudio.pause(); 
+soundButton.addEventListener('click', () =>{
+  if(songPaused){
+    myAudio.play(); 
+    songPaused = false;
+    soundButton.innerHTML = "pause";
+  }else{
+    myAudio.pause(); 
+    songPaused = true;
+    soundButton.innerHTML = "play";
+  }
 });
 
 document.getElementById("prevSong").addEventListener('click', () =>{ 
@@ -63,6 +63,8 @@ document.getElementById("nextSong").addEventListener('click', () =>{
 });
 
 function CorrectPlaylistOrder(nextSong){
+  soundButton.innerHTML = "play";
+  songPaused = true;
   currentCycle = currentCycle + nextSong;
 
   if(currentCycle > (data.length - 1)){
@@ -74,3 +76,10 @@ function CorrectPlaylistOrder(nextSong){
   //Updates the audio src
   myAudio.src = data[currentCycle].SoundSource;
 }
+
+function FinishedSong(){
+  myAudio.pause(); 
+  songPaused = true;
+  soundButton.innerHTML = "play again";
+}
+
