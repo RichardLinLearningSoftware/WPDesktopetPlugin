@@ -11,3 +11,14 @@
 #play-audio{
     background-color: rebeccapurple;
 }
+
+.music-player{
+    background-color: white;
+    position: fixed;
+    z-index: 11;
+    top: 15px;
+    left: 15px;
+    padding: 25px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    border-radius: 15px;    
+}

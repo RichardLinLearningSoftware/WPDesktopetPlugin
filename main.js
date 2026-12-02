@@ -35,13 +35,23 @@ animate();
 
 const data = window.musicData;
 
+console.log(data);
+
 let currentCycle = 0;
 let songPaused = true;
 const myAudio = document.getElementById("myAudio"); 
-const soundButton = document.getElementById("soundButton")
-myAudio.src = data[currentCycle].SoundSource;
+const soundButton = document.getElementById("soundButton");
 
-myAudio.onended = function() {FinishedSong()};
+const songTitle = document.getElementById("songName");
+const composerName = document.getElementById("composerName");
+
+myAudio.src = data[currentCycle].soundSource;
+songTitle.innerHTML = data[currentCycle].name;
+composerName.innerHTML = data[currentCycle].composer;
+
+myAudio.onended = function() {
+  FinishedSong()
+};
 
 soundButton.addEventListener('click', () =>{
   if(songPaused){
@@ -73,8 +83,10 @@ function CorrectPlaylistOrder(nextSong){
     currentCycle = data.length - 1;
   }
 
-  //Updates the audio src
-  myAudio.src = data[currentCycle].SoundSource;
+  //Updates the info of the audio
+  myAudio.src = data[currentCycle].soundSource;
+  songTitle.innerHTML = data[currentCycle].name;
+  composerName.innerHTML = data[currentCycle].composer;
 }
 
 function FinishedSong(){
